@@ -4,6 +4,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 
 const AuthContext = createContext();
 
+// Custom hook to use auth in any component
 export const useAuth = () => {
   return useContext(AuthContext);
 };
@@ -13,12 +14,13 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Listen for auth state changes
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
       setLoading(false);
     });
 
-    return unsubscribe;
+    return unsubscribe; // Cleanup
   }, []);
 
   const value = {

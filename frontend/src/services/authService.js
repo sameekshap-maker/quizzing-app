@@ -6,22 +6,14 @@ import {
 } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 
-/**
- * Register a new user
- * Steps:
- * 1. Create account in Firebase Auth (Firebase auto-generates UID)
- * 2. Save user profile in Firestore using that UID
- */
+
 export const registerUser = async (email, password, username) => {
   try {
-    // Create authentication account - Firebase generates UID automatically
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
 
     console.log('User registered with UID:', user.uid);
 
-    // Create user profile document in Firestore
-    // Document ID = user.uid (this is the Firebase UID!)
     await setDoc(doc(db, 'users', user.uid), {
       userId: user.uid,
       email: email,
@@ -39,10 +31,7 @@ export const registerUser = async (email, password, username) => {
   }
 };
 
-/**
- * Login existing user
- * Firebase checks credentials and returns user with UID
- */
+
 export const loginUser = async (email, password) => {
   try {
     const userCredential = await signInWithEmailAndPassword(auth, email, password);

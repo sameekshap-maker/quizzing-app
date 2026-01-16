@@ -53,6 +53,10 @@ function Homepage() {
     }
   };
 
+  const handleMakeQuiz = () => {
+
+  }
+
   if (loading) {
     return (
       <Container className="vh-100 d-flex justify-content-center align-items-center">
@@ -74,9 +78,18 @@ function Homepage() {
               <h1>🎯 Quiz Portal</h1>
               <p className="text-muted">Welcome, {currentUser?.email}</p>
             </div>
-            <Button variant="outline-danger" onClick={handleLogout}>
-              Logout
-            </Button>
+            <div className="d-flex gap-2">
+              <Button
+                variant="danger"
+                size="lg"
+                onClick={handleMakeQuiz}
+              >
+                Add your own quiz!
+              </Button>
+              <Button variant="outline-danger" onClick={handleLogout}>
+                Logout
+              </Button>
+            </div>
           </div>
         </Col>
       </Row>

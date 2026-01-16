@@ -13,7 +13,7 @@ import { Button } from 'react-bootstrap';
 import { useState } from 'react';
 
 function App() {
-  const [seeded, setSeeded] = useState(false);
+  // const [seeded, setSeeded] = useState(false);
 
   // Function to handle seeding (only run this ONCE to populate data)
   const handleSeedQuizzes = async () => {
